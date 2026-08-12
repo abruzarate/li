@@ -1,0 +1,39 @@
+import discord
+import random
+
+# Configuración de permisos básicos
+intents = discord.Intents.default()
+intents.message_content = True
+
+# Creación del cliente (en lugar de bot)
+client = discord.Client(intents=intents)
+
+@client.event
+async def on_ready():
+    print(f'Hemos iniciado sesión como {client.user}')
+
+@client.event
+async def on_message(message):
+    # Evita que el bot responda a sus propios mensajes
+    if message.author == client.user:
+        return
+
+    # Comando 1: Saludo
+    if message.content.startswith('$hola'):
+        await message.channel.send('¡Hola! Soy tu bot ecológico 🌿')
+
+    # Comando 2: Consejos de reciclaje
+    elif message.content.startswith('$consejo'):
+        consejos = [
+            "Usa bolsas de tela cuando vayas a comprar.",
+            "Cierra el grifo mientras te cepillas los dientes.",
+            "Apaga las luces que no estés usando."
+        ]
+        await message.channel.send(random.choice(consejos))
+
+    # Comando 3: Información rápida
+    elif message.content.startswith('$reciclar'):
+        await message.channel.send('Separa tus residuos: 🟡 Plástico | 🔵 Papel | 🟢 Vidrio')
+
+# Pega aquí tu token entre las comillas
+client.run('TU_TOKEN_AQUI')
